@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZOKIROV SHOP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7ff;color:#172b4d;font-family:Arial}
+header{background:#1769e0;color:white;padding:25px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin:8px 0 0}
+main{max-width:900px;margin:auto;padding:18px}
+h2{color:#1769e0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.card{background:white;border:1px solid #dce7f7;border-radius:15px;padding:18px;text-align:center}
+.card .emoji{font-size:35px}
+button{background:#1769e0;color:white;border:0;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer}
+.card button{width:100%}
+.card h3{font-size:16px}
+form{background:white;padding:18px;border-radius:15px}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd9ed;border-radius:9px}
+#result{white-space:pre-wrap;background:#eaf2ff;padding:12px;border-radius:10px}
+footer{text-align:center;padding:25px;color:#65758d}
+</style>
+</head>
+<body>
+<header>
+<h1>ZOKIROV SHOP</h1>
+<p>GAMING TOP UP & DIGITAL SERVICES</p>
+</header>
+<main>
+<h2>🛍️ Kategoriyalar</h2>
+<div class="grid">
+<div class="card"><div class="emoji">💎</div><h3>Free Fire</h3><p>Olmoslar</p></div>
+<div class="card"><div class="emoji">🪙</div><h3>PUBG Mobile</h3><p>UC</p></div>
+<div class="card"><div class="emoji">⚽</div><h3>FC Mobile</h3><p>FC Points</p></div>
+<div class="card"><div class="emoji">📈</div><h3>Nakrutka</h3><p>Reklama xizmatlari</p></div>
+<div class="card"><div class="emoji">⭐</div><h3>Telegram</h3><p>Premium, Stars, Gifts</p></div>
+<div class="card"><div class="emoji">📱</div><h3>Telegram raqam</h3><p>SIM/eSIM xizmatlari</p></div>
+</div>
+
+<h2>📦 Buyurtma berish</h2>
+<form id="order">
+<label>Kategoriya</label>
+<select id="category">
+<option>Free Fire</option>
+<option>PUBG Mobile</option>
+<option>FC Mobile</option>
+<option>Nakrutka</option>
+<option>Telegram Premium</option>
+<option>Telegram Stars</option>
+<option>Telegram Gifts</option>
+<option>Telegram raqam</option>
+</select>
+<label>Mahsulot yoki paket</label>
+<input id="product" placeholder="Masalan: 310 olmos" required>
+<label>O‘yin ID yoki xizmat ma’lumoti</label>
+<input id="player" placeholder="ID yoki ma'lumot" required>
+<label>Nickname / Ism</label>
+<input id="nickname" placeholder="Ismingiz" required>
+<label>Telegram username</label>
+<input id="username" placeholder="@username">
+<button type="submit">Buyurtma berish</button>
+</form>
+<div id="result"></div>
+<h2>📲 Buyurtmalar</h2>
+<p>Buyurtmalar Telegram bot orqali qabul qilinadi. Admin tekshiradi va qo‘lda tasdiqlaydi.</p>
+<p>⚠️ Tasdiqlanmagan buyurtma uchun pul yubormang. Parol va SMS kod bermang.</p>
+</main>
+<footer>© 2026 ZOKIROV SHOP</footer>
+<script>
+document.getElementById("order").addEventListener("submit",function(e){
+e.preventDefault();
+let msg="ZOKIROV SHOP BUYURTMASI\n"+
+"Kategoriya: "+category.value+"\n"+
+"Mahsulot: "+product.value+"\n"+
+"ID: "+player.value+"\n"+
+"Ism: "+nickname.value+"\n"+
+"Telegram: "+username.value;
+document.getElementById("result").textContent=msg;
+if(navigator.clipboard){
+navigator.clipboard.writeText(msg).then(()=>{
+alert("Buyurtma nusxalandi. Endi Telegram botga yuboring.");
+}).catch(()=>alert("Buyurtma ma'lumotlari tayyor."));
+}else{alert("Buyurtma ma'lumotlari tayyor.");}
+});
+</script>
+</body>
+  </html>
+  
